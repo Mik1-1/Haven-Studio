@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Dependencies
+node_modules/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Temporary files
+*.log
+temp/
+tmp/
+cache/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# FiveM
+FXServer/
+txData/
+server.cfg
+
+# Build files
+dist/
+build/
+
+# Windows
+Thumbs.db
+Desktop.ini

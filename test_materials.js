@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');const M=require('./web/materials.js');
+const g={shader:'vehicle_paint3.sps',uvs:{TexCoord0:[[0,0],[1,0],[1,1]],TexCoord1:[[.2,.2],[.8,.2],[.8,.8]]},textures:[{parameter:'DiffuseSampler',texture:'vehicle_generic'},{parameter:'DiffuseSampler2',texture:'BUFFALO_sign_1'}]};
+assert.equal(M.binding(g,'buffalo_sign_2.dds').channel,'TexCoord1');assert.equal(M.binding(g,'vehicle_generic').channel,'TexCoord0');assert.equal(M.binding(g,'other_sign_2'),null);assert.equal(M.binding(g,'buffalo_sign_2','TexCoord0').channel,'TexCoord0');assert(M.rank([g],'buffalo_sign_2')>M.rank([g],'vehicle_generic'));console.log('5 material assertions passed');
+const body={...g,textures:[{parameter:'DiffuseSampler',texture:'vehicle_generic_smallspecmap'},{parameter:'DiffuseSampler2',texture:'blank'},{parameter:'SpecSampler',texture:'vehicle_generic_smallspecmap'}]};const belt={...g,shader:'vehicle_mesh.sps',textures:[{parameter:'SpecSampler',texture:'buffalo4_belt_s'},{parameter:'DiffuseSampler',texture:'buffalo4_belt_d'}]};assert.equal(M.binding(body,'blank').role,'livery');assert.equal(M.binding(body,'blank').channel,'TexCoord1');assert.equal(M.rank([body,belt],'blank'),300);assert.equal(M.rank([body,belt],'buffalo4_belt_s'),100);assert.equal(M.rank([body,belt],'buffalo4_belt_d'),200);assert.equal(M.slots(body).livery.texture,'blank');assert.equal(M.slots(belt).color.texture,'buffalo4_belt_d');console.log('7 additional material assertions passed');
+const blankGroup=(shader,parameter='DiffuseSampler2',uv=true)=>({shader,textures:[{parameter,texture:'blank'}],uvs:uv?{TexCoord1:[[0,0],[1,0],[0,1]]}:{}});
+for(const n of [3,4,6,7])assert.equal(M.expandableBlank([blankGroup('vehicle_paint'+n+'.sps')]),true);
+assert.equal(M.expandableBlank([blankGroup('vehicle_mesh.sps','DiffuseSampler')]),false);
+assert.equal(M.expandableBlank([blankGroup('vehicle_paint3.sps','DiffuseSampler2',false)]),false);
+assert.equal(M.expandableBlank([blankGroup('vehicle_paint4.sps'),blankGroup('vehicle_mesh.sps','DiffuseSampler')]),true);
+console.log('7 blank material eligibility assertions passed.');
